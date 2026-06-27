@@ -1,0 +1,29 @@
+{%extends 'account/base.html'%}
+{%block content%}
+<h1>DashBoard</h1>
+<div class="box">
+    <h2>Total Students</h2>
+    <p>{{total_students}}</p>
+    </div>
+    <div>
+    <h2>Total Courses</h2> 
+    <P>{{total_courses}}</P>
+    </div>
+    <h2>Recent Student</h2>
+    <table>
+        <tr>
+            <th>Name</th> <th>Roll Number</th> <th>Course</th> 
+        </tr>
+    {% for student in recent_students%}
+    <tr>
+    <td>{{student.name}}</td> <td>{{student.roll_number}}</td> <td>{{student.course}}</td> 
+    </tr>
+    {% empty %}
+    <tr>
+    <td colspan="3">No Student Found</td>
+    </tr>
+    {% endfor%}
+    </table>
+    {% endblock %}
+
+    
